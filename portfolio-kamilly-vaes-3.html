@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamilly Vaes — Psicóloga</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #7a9e8e;
+    --sage-light: #b5cfc5;
+    --sage-deep: #4e7060;
+    --cream: #f7f3ee;
+    --warm: #ede6db;
+    --text: #2b2b2b;
+    --text-light: #6b6b6b;
+    --accent: #c4956a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--sage-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    background: var(--sage-deep);
+    clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 86px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: #fff;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--sage-light);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--sage-light);
+    margin-top: 16px;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+    margin: 36px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .hero-contacts a {
+    color: var(--sage-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+
+  .hero-contacts a:hover { color: #fff; }
+
+  .hero-contacts span {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-right {
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px 80px 100px;
+    position: relative;
+  }
+
+  .hero-about {
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+
+  .hero-about-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+
+  .hero-about p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .hero-about p em {
+    font-style: italic;
+    color: var(--sage-deep);
+  }
+
+  .hero-deco {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 120px;
+    height: 120px;
+    border: 1px solid var(--sage-light);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  .hero-deco::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid var(--sage-light);
+    border-radius: 50%;
+  }
+
+  /* ── SECTION BASE ─────────────────────────────── */
+  section {
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 60px;
+  }
+
+  /* ── EDUCATION ────────────────────────────────── */
+  .education-section {
+    background: var(--warm);
+    max-width: 100%;
+    padding: 100px 0;
+  }
+
+  .education-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 80px;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .edu-card {
+    background: #fff;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .edu-card:hover { transform: translateY(-4px); }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage-deep);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .edu-card:hover::before { transform: scaleX(1); }
+
+  .edu-year {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .edu-institution {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    background: var(--sage-light);
+    color: var(--sage-deep);
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-radius: 20px;
+  }
+
+  /* ── EXPERIENCE ───────────────────────────────── */
+  .exp-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--sage-deep), var(--sage-light), transparent);
+  }
+
+  .exp-item {
+    position: relative;
+    padding-bottom: 60px;
+    padding-left: 40px;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--sage-deep);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px var(--sage-light);
+  }
+
+  .exp-year {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .exp-org {
+    font-size: 13px;
+    color: var(--sage-deep);
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .exp-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-tasks li {
+    font-size: 15px;
+    color: var(--text-light);
+    font-weight: 300;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-tasks li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+  }
+
+  /* ── SKILLS & LANGUAGES ───────────────────────── */
+  .skills-section {
+    background: var(--sage-deep);
+    max-width: 100%;
+    padding: 100px 0;
+  }
+
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .skills-section .section-label { color: var(--sage-light); }
+  .skills-section .section-title { color: #fff; margin-bottom: 40px; }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .skill-pill {
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .skill-pill:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.6);
+    color: #fff;
+  }
+
+  .lang-list { display: flex; flex-direction: column; gap: 20px; }
+
+  .lang-item {}
+
+  .lang-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .lang-level {
+    font-size: 12px;
+    color: var(--sage-light);
+  }
+
+  .lang-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--accent);
+    transition: width 1s 0.5s;
+  }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  footer strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 60px 40px; }
+    .hero-left { padding: 80px 40px 60px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .skills-inner { grid-template-columns: 1fr; gap: 50px; }
+    section { padding: 70px 40px; }
+    .education-inner, .skills-inner { padding: 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Portfólio Profissional</p>
+    <h1 class="hero-name">Kamilly<br><em>Vaes</em></h1>
+    <p class="hero-title">Psicóloga</p>
+    <div class="hero-divider"></div>
+    <div class="hero-contacts">
+      <a href="tel:+5519971438050"><span></span>(19) 97143-8050</a>
+      <a href="mailto:millyvaes@outlook.com"><span></span>millyvaes@outlook.com</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-deco"></div>
+    <div class="hero-about">
+      <p class="hero-about-label">Sobre mim</p>
+      <p>Profissional recém-formada com vivência em estágios <em>educacionais, organizacionais, clínicos</em> e hospitalares — atuando com pessoas de diferentes faixas etárias ao longo de toda a graduação.</p>
+    </div>
+  </div>
+</header>
+
+<!-- EDUCATION -->
+<div class="education-section">
+  <div class="education-inner">
+    <div class="section-label reveal">Formação</div>
+    <h2 class="section-title reveal">Acadêmica</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card reveal">
+        <p class="edu-year">2021 — 2025</p>
+        <h3 class="edu-degree">Graduação em Psicologia</h3>
+        <p class="edu-institution">UNASP — Centro Universitário de São Paulo<br>Campus Engenheiro Coelho</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <p class="edu-year">2026 — cursando</p>
+        <h3 class="edu-degree">Pós-Graduação em Neurociência e Comportamento Alimentar</h3>
+        <p class="edu-institution">PUCPR — Pontifícia Universidade Católica do Paraná (online)</p>
+        <span class="edu-badge">Em andamento</span>
+      </div>
+
+      <div class="edu-card reveal">
+        <p class="edu-year">2020 — 2022</p>
+        <h3 class="edu-degree">Informática — Pacote Office Avançado</h3>
+        <p class="edu-institution">Microlins — Cosmópolis</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section>
+  <div class="section-label reveal">Trajetória</div>
+  <h2 class="section-title reveal">Experiência Profissional</h2>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <p class="exp-year">2021 — 2025</p>
+      <h3 class="exp-role">Estágio Obrigatório</h3>
+      <p class="exp-org">UNASP</p>
+      <ul class="exp-tasks">
+        <li>Realização de acompanhamento terapêutico</li>
+        <li>Atendimento psicológico</li>
+        <li>Atualização de prontuários e elaboração de relatórios clínicos</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <p class="exp-year">2022</p>
+      <h3 class="exp-role">Estágio Não Obrigatório — Auxiliar de Sala</h3>
+      <p class="exp-org">UNASP Escola Básica</p>
+      <ul class="exp-tasks">
+        <li>Auxílio na organização e preparação da sala de aula</li>
+        <li>Acompanhamento da turma em momentos recreativos</li>
+        <li>Organização dos materiais da sala de aula</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS & LANGUAGES -->
+<div class="skills-section">
+  <div class="skills-inner">
+
+    <div>
+      <div class="section-label reveal">Competências</div>
+      <h2 class="section-title reveal">Habilidades</h2>
+      <div class="skill-list reveal">
+        <span class="skill-pill">Empatia</span>
+        <span class="skill-pill">Boa comunicação</span>
+        <span class="skill-pill">Organização</span>
+        <span class="skill-pill">Pontualidade</span>
+        <span class="skill-pill">Atendimento clínico</span>
+        <span class="skill-pill">Relatórios clínicos</span>
+        <span class="skill-pill">Pacote Office</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label reveal">Comunicação</div>
+      <h2 class="section-title reveal">Idiomas</h2>
+      <div class="lang-list reveal">
+        <div class="lang-item">
+          <div class="lang-name">Português <span class="lang-level">Nativo</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Inglês <span class="lang-level">Básico</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:28%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Espanhol <span class="lang-level">Básico</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 &nbsp;<strong>Kamilly Vaes</strong>&nbsp; · Psicóloga &nbsp;·&nbsp; millyvaes@outlook.com</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
